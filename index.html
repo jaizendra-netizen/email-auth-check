@@ -1,11 +1,44 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>email-auth-check: SPF, DKIM and DMARC readiness check</title>
-<meta name="description" content="A small Python command line tool that checks a sending domain&#x27;s SPF, DKIM and DMARC records before a cold email campaign starts.">
-<link rel="canonical" href="https://github.com/jaizendra-netizen/email-auth-check">
+<title>email-auth-check | OneGTMLab</title>
+<meta name="description" content="Check SPF, DKIM, DMARC and MX records of a sending domain over DNS-over-HTTPS, with plain-language warnings. Python, no dependencies.">
+<style>body{font:16px/1.6 system-ui,sans-serif;max-width:46rem;margin:2rem auto;padding:0 1rem;color:#1b1f23}pre{background:#f6f8fa;padding:1rem;overflow:auto}code{background:#f6f8fa;padding:.1em .3em}table{border-collapse:collapse}td,th{border:1px solid #d0d7de;padding:.3rem .6rem}</style>
 </head><body>
-<h1>email-auth-check: SPF, DKIM and DMARC readiness check</h1>
-<p>A small Python command line tool that checks a sending domain&#x27;s SPF, DKIM and DMARC records before a cold email campaign starts.</p>
-<p>Source and tests: <a href="https://github.com/jaizendra-netizen/email-auth-check">github.com/jaizendra-netizen/email-auth-check</a>.</p>
-<p>Maintained by <a href="https://www.onegtmlab.dev">OneGTMLab</a>, a GTM engineering agency. More tools and API reviews in the <a href="https://www.onegtmlab.dev/tool-directory">GTM tool directory</a>.</p>
+<main>
+<h1 dir="auto">email-auth-check</h1>
+<p dir="auto">Check the email authentication records of a sending domain before you point cold email or a sequencer at it:<br>
+<strong>SPF, DKIM, DMARC and MX</strong>, with plain-language warnings (more than 10 SPF lookups, <code class="notranslate">+all</code>, <code class="notranslate">p=none</code>, missing <code class="notranslate">rua</code>, revoked DKIM key).<br>
+Records are read over DNS-over-HTTPS, so there is nothing to install: Python 3.8+ standard library only.</p>
+<div class="highlight highlight-source-shell" dir="auto"><pre class="notranslate">python -m email_auth_check example.com
+python -m email_auth_check example.com --selector google --selector selector1
+python -m email_auth_check example.com --json</pre></div>
+<p dir="auto">Exit code is 1 when SPF or DMARC is missing, so it can gate a deploy or a CI step.</p>
+<h2 dir="auto">Example output (live run, 27 Nov 2026)</h2>
+<pre class="notranslate"><code class="notranslate">Domain: google.com
+
+SPF  [OK]  what it is: https://www.onegtmlab.dev/glossary/spf-record
+  v=spf1 include:_spf.google.com ~all
+
+DKIM  [not checked]  pass --selector (e.g. google, selector1, k1) to test a key. What it is: https://www.onegtmlab.dev/glossary/dkim
+
+DMARC  [OK]  what it is: https://www.onegtmlab.dev/glossary/dmarc
+  v=DMARC1; p=reject; rua=mailto:mailauth-reports@google.com
+
+MX  [OK]  what it is: https://www.onegtmlab.dev/glossary/mx-record
+  10 smtp.google.com
+</code></pre>
+<h2 dir="auto">Why these four records</h2>
+<p dir="auto">Each record has its own explainer on the OneGTMLab glossary, linked in the output:<br>
+<a href="https://www.onegtmlab.dev/glossary/spf-record" rel="nofollow">SPF record</a>, <a href="https://www.onegtmlab.dev/glossary/dkim" rel="nofollow">DKIM</a>,<br>
+<a href="https://www.onegtmlab.dev/glossary/dmarc" rel="nofollow">DMARC</a> and <a href="https://www.onegtmlab.dev/glossary/mx-record" rel="nofollow">MX record</a>.<br>
+Together they decide whether mail from a domain reaches the inbox; see also<br>
+<a href="https://www.onegtmlab.dev/glossary/email-deliverability" rel="nofollow">email deliverability</a> and<br>
+<a href="https://www.onegtmlab.dev/glossary/email-warmup" rel="nofollow">email warmup</a>.</p>
+<p dir="auto">DKIM keys live at <code class="notranslate">&lt;selector&gt;._domainkey.&lt;domain&gt;</code>; the selector depends on the mail provider, so pass it with <code class="notranslate">--selector</code>.</p>
+<h2 dir="auto">Test</h2>
+<div class="highlight highlight-source-shell" dir="auto"><pre class="notranslate">python -m unittest discover -s tests -v   <span class="pl-c"><span class="pl-c">#</span> parsers and a fake resolver, no network</span></pre></div>
+<h2 dir="auto">Licence</h2>
+<p dir="auto">MIT. Made by <a href="https://www.onegtmlab.dev" rel="nofollow">OneGTMLab</a>, GTM engineering for B2B teams.</p>
+</main>
+<footer><p>Source: <a href="https://github.com/jaizendra-netizen/email-auth-check">github.com/jaizendra-netizen/email-auth-check</a>. Maintained by <a href="https://www.onegtmlab.dev">OneGTMLab</a>.</p></footer>
 </body></html>

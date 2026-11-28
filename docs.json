@@ -1,0 +1,10 @@
+{
+  "name": "email-auth-check",
+  "description": "Check SPF, DKIM, DMARC and MX records of a sending domain over DNS-over-HTTPS, with plain-language warnings. Python, no dependencies.",
+  "sidebar": [
+    {
+      "title": "Overview",
+      "href": "/"
+    }
+  ]
+}
